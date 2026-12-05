@@ -38,7 +38,8 @@ public record ClientMessage : IJsonOnDeserialized
         ClientMessageSessionUpdated,
         ClientMessageSessionDeleted,
         ClientMessageCallDeleted,
-        ClientMessageCallDeleteFailed
+        ClientMessageCallDeleteFailed,
+        ClientMessageGuardrailEvent
     > Message { get; set; }
 
     [JsonIgnore]
