@@ -6,6 +6,15 @@ namespace Vapi.Net;
 [JsonConverter(typeof(JsonQueryOnCallTableWithNumberTypeColumnColumnSerializer))]
 public enum JsonQueryOnCallTableWithNumberTypeColumnColumn
 {
+    [EnumMember(Value = "averageGptLiveHandoffLatency")]
+    AverageGptLiveHandoffLatency,
+
+    [EnumMember(Value = "averageGptLiveReasonerStepLatency")]
+    AverageGptLiveReasonerStepLatency,
+
+    [EnumMember(Value = "averageGptLiveToolLatency")]
+    AverageGptLiveToolLatency,
+
     [EnumMember(Value = "cost")]
     Cost,
 
@@ -39,6 +48,18 @@ internal class JsonQueryOnCallTableWithNumberTypeColumnColumnSerializer
         JsonQueryOnCallTableWithNumberTypeColumnColumn
     > _stringToEnum = new()
     {
+        {
+            "averageGptLiveHandoffLatency",
+            JsonQueryOnCallTableWithNumberTypeColumnColumn.AverageGptLiveHandoffLatency
+        },
+        {
+            "averageGptLiveReasonerStepLatency",
+            JsonQueryOnCallTableWithNumberTypeColumnColumn.AverageGptLiveReasonerStepLatency
+        },
+        {
+            "averageGptLiveToolLatency",
+            JsonQueryOnCallTableWithNumberTypeColumnColumn.AverageGptLiveToolLatency
+        },
         { "cost", JsonQueryOnCallTableWithNumberTypeColumnColumn.Cost },
         { "duration", JsonQueryOnCallTableWithNumberTypeColumnColumn.Duration },
         {
@@ -69,6 +90,18 @@ internal class JsonQueryOnCallTableWithNumberTypeColumnColumnSerializer
         string
     > _enumToString = new()
     {
+        {
+            JsonQueryOnCallTableWithNumberTypeColumnColumn.AverageGptLiveHandoffLatency,
+            "averageGptLiveHandoffLatency"
+        },
+        {
+            JsonQueryOnCallTableWithNumberTypeColumnColumn.AverageGptLiveReasonerStepLatency,
+            "averageGptLiveReasonerStepLatency"
+        },
+        {
+            JsonQueryOnCallTableWithNumberTypeColumnColumn.AverageGptLiveToolLatency,
+            "averageGptLiveToolLatency"
+        },
         { JsonQueryOnCallTableWithNumberTypeColumnColumn.Cost, "cost" },
         { JsonQueryOnCallTableWithNumberTypeColumnColumn.Duration, "duration" },
         {
