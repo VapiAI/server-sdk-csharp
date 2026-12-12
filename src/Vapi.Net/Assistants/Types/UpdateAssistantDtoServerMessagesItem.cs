@@ -36,6 +36,9 @@ public enum UpdateAssistantDtoServerMessagesItem
     [EnumMember(Value = "phone-call-control")]
     PhoneCallControl,
 
+    [EnumMember(Value = "provider.failed")]
+    ProviderFailed,
+
     [EnumMember(Value = "speech-update")]
     SpeechUpdate,
 
@@ -86,6 +89,9 @@ public enum UpdateAssistantDtoServerMessagesItem
 
     [EnumMember(Value = "call.delete.failed")]
     CallDeleteFailed,
+
+    [EnumMember(Value = "call.artifact.upload")]
+    CallArtifactUpload,
 }
 
 internal class UpdateAssistantDtoServerMessagesItemSerializer
@@ -106,6 +112,7 @@ internal class UpdateAssistantDtoServerMessagesItemSerializer
         { "language-change-detected", UpdateAssistantDtoServerMessagesItem.LanguageChangeDetected },
         { "model-output", UpdateAssistantDtoServerMessagesItem.ModelOutput },
         { "phone-call-control", UpdateAssistantDtoServerMessagesItem.PhoneCallControl },
+        { "provider.failed", UpdateAssistantDtoServerMessagesItem.ProviderFailed },
         { "speech-update", UpdateAssistantDtoServerMessagesItem.SpeechUpdate },
         { "status-update", UpdateAssistantDtoServerMessagesItem.StatusUpdate },
         { "transcript", UpdateAssistantDtoServerMessagesItem.Transcript },
@@ -132,6 +139,7 @@ internal class UpdateAssistantDtoServerMessagesItemSerializer
         { "session.deleted", UpdateAssistantDtoServerMessagesItem.SessionDeleted },
         { "call.deleted", UpdateAssistantDtoServerMessagesItem.CallDeleted },
         { "call.delete.failed", UpdateAssistantDtoServerMessagesItem.CallDeleteFailed },
+        { "call.artifact.upload", UpdateAssistantDtoServerMessagesItem.CallArtifactUpload },
     };
 
     private static readonly global::System.Collections.Generic.Dictionary<
@@ -149,6 +157,7 @@ internal class UpdateAssistantDtoServerMessagesItemSerializer
         { UpdateAssistantDtoServerMessagesItem.LanguageChangeDetected, "language-change-detected" },
         { UpdateAssistantDtoServerMessagesItem.ModelOutput, "model-output" },
         { UpdateAssistantDtoServerMessagesItem.PhoneCallControl, "phone-call-control" },
+        { UpdateAssistantDtoServerMessagesItem.ProviderFailed, "provider.failed" },
         { UpdateAssistantDtoServerMessagesItem.SpeechUpdate, "speech-update" },
         { UpdateAssistantDtoServerMessagesItem.StatusUpdate, "status-update" },
         { UpdateAssistantDtoServerMessagesItem.Transcript, "transcript" },
@@ -175,6 +184,7 @@ internal class UpdateAssistantDtoServerMessagesItemSerializer
         { UpdateAssistantDtoServerMessagesItem.SessionDeleted, "session.deleted" },
         { UpdateAssistantDtoServerMessagesItem.CallDeleted, "call.deleted" },
         { UpdateAssistantDtoServerMessagesItem.CallDeleteFailed, "call.delete.failed" },
+        { UpdateAssistantDtoServerMessagesItem.CallArtifactUpload, "call.artifact.upload" },
     };
 
     public override UpdateAssistantDtoServerMessagesItem Read(

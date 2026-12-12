@@ -30,9 +30,9 @@ public record FallbackMinimaxVoice : IJsonOnDeserialized
     public required string VoiceId { get; set; }
 
     /// <summary>
-    /// This is the model that will be used. Options are 'speech-02-hd' and 'speech-02-turbo'.
-    /// speech-02-hd is optimized for high-fidelity applications like voiceovers and audiobooks.
-    /// speech-02-turbo is designed for real-time applications with low latency.
+    /// This is the model that will be used.
+    /// The -hd models are optimized for high-fidelity applications like voiceovers and audiobooks.
+    /// The -turbo models are designed for real-time applications with low latency.
     ///
     /// @default "speech-02-turbo"
     /// </summary>

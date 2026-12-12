@@ -4,6 +4,9 @@ using Vapi.Net.Core;
 
 namespace Vapi.Net;
 
+/// <summary>
+/// Conditions evaluated to determine whether a requested tool call should be rejected.
+/// </summary>
 [Serializable]
 public record ToolRejectionPlan : IJsonOnDeserialized
 {
@@ -22,6 +25,17 @@ public record ToolRejectionPlan : IJsonOnDeserialized
     /// </summary>
     [JsonPropertyName("conditions")]
     public IEnumerable<object>? Conditions { get; set; }
+
+    /// <summary>
+    /// This is the message sent to the model as the tool result when this plan rejects a tool call.
+    ///
+    /// If not set, the model receives "Tool call rejected based on configured rejection plan".
+    /// The text is sent as written; it is not rendered as a template.
+    /// Takes effect only for orgs with the `enable-tool-rejection-custom-message` flag on.
+    /// Do not put secrets here: it is sent to the model and logged.
+    /// </summary>
+    [JsonPropertyName("message")]
+    public string? Message { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
