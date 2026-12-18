@@ -14,6 +14,18 @@ public enum FallbackMinimaxVoiceModel
 
     [EnumMember(Value = "speech-2.5-turbo-preview")]
     Speech25TurboPreview,
+
+    [EnumMember(Value = "speech-2.6-hd")]
+    Speech26Hd,
+
+    [EnumMember(Value = "speech-2.6-turbo")]
+    Speech26Turbo,
+
+    [EnumMember(Value = "speech-2.8-hd")]
+    Speech28Hd,
+
+    [EnumMember(Value = "speech-2.8-turbo")]
+    Speech28Turbo,
 }
 
 internal class FallbackMinimaxVoiceModelSerializer
@@ -27,6 +39,10 @@ internal class FallbackMinimaxVoiceModelSerializer
         { "speech-02-hd", FallbackMinimaxVoiceModel.Speech02Hd },
         { "speech-02-turbo", FallbackMinimaxVoiceModel.Speech02Turbo },
         { "speech-2.5-turbo-preview", FallbackMinimaxVoiceModel.Speech25TurboPreview },
+        { "speech-2.6-hd", FallbackMinimaxVoiceModel.Speech26Hd },
+        { "speech-2.6-turbo", FallbackMinimaxVoiceModel.Speech26Turbo },
+        { "speech-2.8-hd", FallbackMinimaxVoiceModel.Speech28Hd },
+        { "speech-2.8-turbo", FallbackMinimaxVoiceModel.Speech28Turbo },
     };
 
     private static readonly global::System.Collections.Generic.Dictionary<
@@ -37,6 +53,10 @@ internal class FallbackMinimaxVoiceModelSerializer
         { FallbackMinimaxVoiceModel.Speech02Hd, "speech-02-hd" },
         { FallbackMinimaxVoiceModel.Speech02Turbo, "speech-02-turbo" },
         { FallbackMinimaxVoiceModel.Speech25TurboPreview, "speech-2.5-turbo-preview" },
+        { FallbackMinimaxVoiceModel.Speech26Hd, "speech-2.6-hd" },
+        { FallbackMinimaxVoiceModel.Speech26Turbo, "speech-2.6-turbo" },
+        { FallbackMinimaxVoiceModel.Speech28Hd, "speech-2.8-hd" },
+        { FallbackMinimaxVoiceModel.Speech28Turbo, "speech-2.8-turbo" },
     };
 
     public override FallbackMinimaxVoiceModel Read(

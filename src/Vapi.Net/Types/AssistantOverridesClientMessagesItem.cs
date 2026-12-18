@@ -62,6 +62,9 @@ public enum AssistantOverridesClientMessagesItem
 
     [EnumMember(Value = "assistant.started")]
     AssistantStarted,
+
+    [EnumMember(Value = "guardrail-event")]
+    GuardrailEvent,
 }
 
 internal class AssistantOverridesClientMessagesItemSerializer
@@ -91,6 +94,7 @@ internal class AssistantOverridesClientMessagesItemSerializer
         { "voice-input", AssistantOverridesClientMessagesItem.VoiceInput },
         { "workflow.node.started", AssistantOverridesClientMessagesItem.WorkflowNodeStarted },
         { "assistant.started", AssistantOverridesClientMessagesItem.AssistantStarted },
+        { "guardrail-event", AssistantOverridesClientMessagesItem.GuardrailEvent },
     };
 
     private static readonly global::System.Collections.Generic.Dictionary<
@@ -117,6 +121,7 @@ internal class AssistantOverridesClientMessagesItemSerializer
         { AssistantOverridesClientMessagesItem.VoiceInput, "voice-input" },
         { AssistantOverridesClientMessagesItem.WorkflowNodeStarted, "workflow.node.started" },
         { AssistantOverridesClientMessagesItem.AssistantStarted, "assistant.started" },
+        { AssistantOverridesClientMessagesItem.GuardrailEvent, "guardrail-event" },
     };
 
     public override AssistantOverridesClientMessagesItem Read(

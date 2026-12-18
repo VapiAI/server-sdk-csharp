@@ -12,6 +12,9 @@ public enum SyncVoiceLibraryDtoProvidersItem
     [EnumMember(Value = "11labs")]
     ElevenLabs,
 
+    [EnumMember(Value = "assembly-ai")]
+    AssemblyAi,
+
     [EnumMember(Value = "azure")]
     Azure,
 
@@ -62,6 +65,12 @@ public enum SyncVoiceLibraryDtoProvidersItem
 
     [EnumMember(Value = "orpheus")]
     Orpheus,
+
+    [EnumMember(Value = "xai")]
+    Xai,
+
+    [EnumMember(Value = "microsoft")]
+    Microsoft,
 }
 
 internal class SyncVoiceLibraryDtoProvidersItemSerializer
@@ -74,6 +83,7 @@ internal class SyncVoiceLibraryDtoProvidersItemSerializer
     {
         { "vapi", SyncVoiceLibraryDtoProvidersItem.Vapi },
         { "11labs", SyncVoiceLibraryDtoProvidersItem.ElevenLabs },
+        { "assembly-ai", SyncVoiceLibraryDtoProvidersItem.AssemblyAi },
         { "azure", SyncVoiceLibraryDtoProvidersItem.Azure },
         { "cartesia", SyncVoiceLibraryDtoProvidersItem.Cartesia },
         { "custom-voice", SyncVoiceLibraryDtoProvidersItem.CustomVoice },
@@ -91,6 +101,8 @@ internal class SyncVoiceLibraryDtoProvidersItemSerializer
         { "minimax", SyncVoiceLibraryDtoProvidersItem.Minimax },
         { "wellsaid", SyncVoiceLibraryDtoProvidersItem.Wellsaid },
         { "orpheus", SyncVoiceLibraryDtoProvidersItem.Orpheus },
+        { "xai", SyncVoiceLibraryDtoProvidersItem.Xai },
+        { "microsoft", SyncVoiceLibraryDtoProvidersItem.Microsoft },
     };
 
     private static readonly global::System.Collections.Generic.Dictionary<
@@ -100,6 +112,7 @@ internal class SyncVoiceLibraryDtoProvidersItemSerializer
     {
         { SyncVoiceLibraryDtoProvidersItem.Vapi, "vapi" },
         { SyncVoiceLibraryDtoProvidersItem.ElevenLabs, "11labs" },
+        { SyncVoiceLibraryDtoProvidersItem.AssemblyAi, "assembly-ai" },
         { SyncVoiceLibraryDtoProvidersItem.Azure, "azure" },
         { SyncVoiceLibraryDtoProvidersItem.Cartesia, "cartesia" },
         { SyncVoiceLibraryDtoProvidersItem.CustomVoice, "custom-voice" },
@@ -117,6 +130,8 @@ internal class SyncVoiceLibraryDtoProvidersItemSerializer
         { SyncVoiceLibraryDtoProvidersItem.Minimax, "minimax" },
         { SyncVoiceLibraryDtoProvidersItem.Wellsaid, "wellsaid" },
         { SyncVoiceLibraryDtoProvidersItem.Orpheus, "orpheus" },
+        { SyncVoiceLibraryDtoProvidersItem.Xai, "xai" },
+        { SyncVoiceLibraryDtoProvidersItem.Microsoft, "microsoft" },
     };
 
     public override SyncVoiceLibraryDtoProvidersItem Read(
