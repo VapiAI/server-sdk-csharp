@@ -1,10 +1,12 @@
 using global::System.Text.Json;
 using global::System.Text.Json.Serialization;
-using OneOf;
 using Vapi.Net.Core;
 
 namespace Vapi.Net;
 
+/// <summary>
+/// Fallback configuration for synthesizing assistant speech with Smallest AI, including voice and model selection, speed, chunking, and caching.
+/// </summary>
 [Serializable]
 public record FallbackSmallestAiVoice : IJsonOnDeserialized
 {
@@ -18,11 +20,8 @@ public record FallbackSmallestAiVoice : IJsonOnDeserialized
     [JsonPropertyName("cachingEnabled")]
     public bool? CachingEnabled { get; set; }
 
-    /// <summary>
-    /// This is the provider-specific ID that will be used.
-    /// </summary>
     [JsonPropertyName("voiceId")]
-    public required OneOf<FallbackSmallestAiVoiceIdEnum, string> VoiceId { get; set; }
+    public required object VoiceId { get; set; }
 
     /// <summary>
     /// Smallest AI voice model to use. Defaults to 'lightning' when not specified.

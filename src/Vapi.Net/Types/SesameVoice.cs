@@ -1,9 +1,13 @@
 using global::System.Text.Json;
 using global::System.Text.Json.Serialization;
+using OneOf;
 using Vapi.Net.Core;
 
 namespace Vapi.Net;
 
+/// <summary>
+/// Configuration for synthesizing assistant speech with Sesame, including voice and model selection, chunking, caching, and fallback settings.
+/// </summary>
 [Serializable]
 public record SesameVoice : IJsonOnDeserialized
 {
@@ -18,10 +22,10 @@ public record SesameVoice : IJsonOnDeserialized
     public bool? CachingEnabled { get; set; }
 
     /// <summary>
-    /// This is the provider-specific ID that will be used.
+    /// Use a built-in Sesame voice name or a custom voice UUID.
     /// </summary>
     [JsonPropertyName("voiceId")]
-    public required string VoiceId { get; set; }
+    public required OneOf<SesameVoiceVoiceIdZero, string> VoiceId { get; set; }
 
     /// <summary>
     /// This is the model that will be used.

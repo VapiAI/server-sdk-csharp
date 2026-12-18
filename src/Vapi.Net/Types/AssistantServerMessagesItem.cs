@@ -36,6 +36,9 @@ public enum AssistantServerMessagesItem
     [EnumMember(Value = "phone-call-control")]
     PhoneCallControl,
 
+    [EnumMember(Value = "provider.failed")]
+    ProviderFailed,
+
     [EnumMember(Value = "speech-update")]
     SpeechUpdate,
 
@@ -86,6 +89,9 @@ public enum AssistantServerMessagesItem
 
     [EnumMember(Value = "call.delete.failed")]
     CallDeleteFailed,
+
+    [EnumMember(Value = "call.artifact.upload")]
+    CallArtifactUpload,
 }
 
 internal class AssistantServerMessagesItemSerializer
@@ -106,6 +112,7 @@ internal class AssistantServerMessagesItemSerializer
         { "language-change-detected", AssistantServerMessagesItem.LanguageChangeDetected },
         { "model-output", AssistantServerMessagesItem.ModelOutput },
         { "phone-call-control", AssistantServerMessagesItem.PhoneCallControl },
+        { "provider.failed", AssistantServerMessagesItem.ProviderFailed },
         { "speech-update", AssistantServerMessagesItem.SpeechUpdate },
         { "status-update", AssistantServerMessagesItem.StatusUpdate },
         { "transcript", AssistantServerMessagesItem.Transcript },
@@ -126,6 +133,7 @@ internal class AssistantServerMessagesItemSerializer
         { "session.deleted", AssistantServerMessagesItem.SessionDeleted },
         { "call.deleted", AssistantServerMessagesItem.CallDeleted },
         { "call.delete.failed", AssistantServerMessagesItem.CallDeleteFailed },
+        { "call.artifact.upload", AssistantServerMessagesItem.CallArtifactUpload },
     };
 
     private static readonly global::System.Collections.Generic.Dictionary<
@@ -143,6 +151,7 @@ internal class AssistantServerMessagesItemSerializer
         { AssistantServerMessagesItem.LanguageChangeDetected, "language-change-detected" },
         { AssistantServerMessagesItem.ModelOutput, "model-output" },
         { AssistantServerMessagesItem.PhoneCallControl, "phone-call-control" },
+        { AssistantServerMessagesItem.ProviderFailed, "provider.failed" },
         { AssistantServerMessagesItem.SpeechUpdate, "speech-update" },
         { AssistantServerMessagesItem.StatusUpdate, "status-update" },
         { AssistantServerMessagesItem.Transcript, "transcript" },
@@ -163,6 +172,7 @@ internal class AssistantServerMessagesItemSerializer
         { AssistantServerMessagesItem.SessionDeleted, "session.deleted" },
         { AssistantServerMessagesItem.CallDeleted, "call.deleted" },
         { AssistantServerMessagesItem.CallDeleteFailed, "call.delete.failed" },
+        { AssistantServerMessagesItem.CallArtifactUpload, "call.artifact.upload" },
     };
 
     public override AssistantServerMessagesItem Read(

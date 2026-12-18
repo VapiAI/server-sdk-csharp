@@ -4,6 +4,9 @@ using Vapi.Net.Core;
 
 namespace Vapi.Net;
 
+/// <summary>
+/// Configuration used to provision a Vapi-managed phone number or connect a SIP URI, with optional routing and authentication settings.
+/// </summary>
 [Serializable]
 public record CreateVapiPhoneNumberDto : IJsonOnDeserialized
 {
@@ -29,7 +32,7 @@ public record CreateVapiPhoneNumberDto : IJsonOnDeserialized
     public IEnumerable<object>? Hooks { get; set; }
 
     /// <summary>
-    /// This is the area code of the phone number to purchase.
+    /// A three-digit US area code, or "any" to provision an available local number in the 50 states or D.C. if any-area provisioning is enabled for your organization.
     /// </summary>
     [JsonPropertyName("numberDesiredAreaCode")]
     public string? NumberDesiredAreaCode { get; set; }

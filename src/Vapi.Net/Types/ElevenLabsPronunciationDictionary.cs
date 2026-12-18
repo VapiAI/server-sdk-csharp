@@ -24,12 +24,6 @@ public record ElevenLabsPronunciationDictionary : IJsonOnDeserialized
     public required string DictionaryName { get; set; }
 
     /// <summary>
-    /// The user ID of the creator
-    /// </summary>
-    [JsonPropertyName("createdBy")]
-    public required string CreatedBy { get; set; }
-
-    /// <summary>
     /// The creation time in Unix timestamp
     /// </summary>
     [JsonPropertyName("creationTimeUnix")]
