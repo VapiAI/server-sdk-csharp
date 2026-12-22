@@ -12,6 +12,8 @@ env:
 jobs:
   ci:
     runs-on: ubuntu-latest
+    outputs:
+      package-version: ${{ steps.publish.outputs.package-version }}
 
     steps:
       - name: Checkout repo
@@ -45,8 +47,27 @@ jobs:
         run: dotnet pack src/Vapi.Net/Vapi.Net.csproj --no-build --no-restore -c Release
 
       - name: Publish to NuGet.org
+        id: publish
         if: github.event_name == 'push' && contains(github.ref, 'refs/tags/')
         env:
           NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
-        run: dotnet nuget push src/Vapi.Net/bin/Release/*.nupkg --api-key $NUGET_API_KEY --source "nuget.org"
+        run: |
+          set -euo pipefail
+          packages=(src/Vapi.Net/bin/Release/Vapi.Net.*.nupkg)
+          [[ ${#packages[@]} -eq 1 && -f "${packages[0]}" ]]
+          filename=${packages[0]##*/}
+          version=${filename#Vapi.Net.}
+          dotnet nuget push "${packages[0]}" --api-key "$NUGET_API_KEY" --source nuget.org
+          echo "package-version=${version%.nupkg}" >> "$GITHUB_OUTPUT"
 
+  announce-published-release:
+    needs: ci
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    permissions:
+      contents: read
+      statuses: write
+    uses: VapiAI/docs/.github/workflows/announce-published-release.yml@main
+    with:
+      package-version: ${{ needs.ci.outputs.package-version }}
+    secrets:
+      webhook: ${{ secrets.PRODUCTION_RELEASE_OBSERVABILITY_SLACK_WEBHOOK }}

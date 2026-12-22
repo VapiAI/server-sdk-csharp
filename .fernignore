@@ -3,3 +3,4 @@
 .gitignore
 README.md
 changelog.md
+.github/workflows/ci.yml
