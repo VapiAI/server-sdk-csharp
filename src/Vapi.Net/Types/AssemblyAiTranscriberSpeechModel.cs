@@ -11,6 +11,18 @@ public enum AssemblyAiTranscriberSpeechModel
 
     [EnumMember(Value = "universal-streaming-multilingual")]
     UniversalStreamingMultilingual,
+
+    [EnumMember(Value = "universal-3-5-pro")]
+    Universal35Pro,
+
+    [EnumMember(Value = "universal-3-6-pro")]
+    Universal36Pro,
+
+    [EnumMember(Value = "assemblyai-stt-3-7-realtime-agent")]
+    AssemblyaiStt37RealtimeAgent,
+
+    [EnumMember(Value = "assemblyai-stt-3-7-realtime")]
+    AssemblyaiStt37Realtime,
 }
 
 internal class AssemblyAiTranscriberSpeechModelSerializer
@@ -29,6 +41,13 @@ internal class AssemblyAiTranscriberSpeechModelSerializer
             "universal-streaming-multilingual",
             AssemblyAiTranscriberSpeechModel.UniversalStreamingMultilingual
         },
+        { "universal-3-5-pro", AssemblyAiTranscriberSpeechModel.Universal35Pro },
+        { "universal-3-6-pro", AssemblyAiTranscriberSpeechModel.Universal36Pro },
+        {
+            "assemblyai-stt-3-7-realtime-agent",
+            AssemblyAiTranscriberSpeechModel.AssemblyaiStt37RealtimeAgent
+        },
+        { "assemblyai-stt-3-7-realtime", AssemblyAiTranscriberSpeechModel.AssemblyaiStt37Realtime },
     };
 
     private static readonly global::System.Collections.Generic.Dictionary<
@@ -44,6 +63,13 @@ internal class AssemblyAiTranscriberSpeechModelSerializer
             AssemblyAiTranscriberSpeechModel.UniversalStreamingMultilingual,
             "universal-streaming-multilingual"
         },
+        { AssemblyAiTranscriberSpeechModel.Universal35Pro, "universal-3-5-pro" },
+        { AssemblyAiTranscriberSpeechModel.Universal36Pro, "universal-3-6-pro" },
+        {
+            AssemblyAiTranscriberSpeechModel.AssemblyaiStt37RealtimeAgent,
+            "assemblyai-stt-3-7-realtime-agent"
+        },
+        { AssemblyAiTranscriberSpeechModel.AssemblyaiStt37Realtime, "assemblyai-stt-3-7-realtime" },
     };
 
     public override AssemblyAiTranscriberSpeechModel Read(

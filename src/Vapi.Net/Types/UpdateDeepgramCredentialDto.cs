@@ -11,6 +11,9 @@ public record UpdateDeepgramCredentialDto : IJsonOnDeserialized
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
+    [JsonPropertyName("provider")]
+    public UpdateDeepgramCredentialDtoProvider? Provider { get; set; }
+
     /// <summary>
     /// This is not returned in the API.
     /// </summary>
@@ -24,7 +27,9 @@ public record UpdateDeepgramCredentialDto : IJsonOnDeserialized
     public string? Name { get; set; }
 
     /// <summary>
-    /// This can be used to point to an onprem Deepgram instance. Defaults to api.deepgram.com.
+    /// This is the URL of the Deepgram API to use. Defaults to your region's endpoint, such as api.deepgram.com.
+    /// In `POST /credential` and `PATCH /credential/{id}`, a host outside `deepgram.com`, such as a self-hosted instance, requires [Vapi's approval](https://docs.vapi.ai/providers/integrations#use-a-self-hosted-deepgram-or-cartesia-endpoint) for your organization.
+    /// Flux transcription and text-to-speech over WebSocket do not use this URL.
     /// </summary>
     [JsonPropertyName("apiUrl")]
     public string? ApiUrl { get; set; }

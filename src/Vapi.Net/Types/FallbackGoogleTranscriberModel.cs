@@ -6,6 +6,18 @@ namespace Vapi.Net;
 [JsonConverter(typeof(FallbackGoogleTranscriberModelSerializer))]
 public enum FallbackGoogleTranscriberModel
 {
+    [EnumMember(Value = "gemini-transcribe-live-1")]
+    GeminiTranscribeLive1,
+
+    [EnumMember(Value = "gemini-3.8-flash")]
+    Gemini38Flash,
+
+    [EnumMember(Value = "gemini-3.5-flash")]
+    Gemini35Flash,
+
+    [EnumMember(Value = "gemini-3.1-flash-lite")]
+    Gemini31FlashLite,
+
     [EnumMember(Value = "gemini-3-flash-preview")]
     Gemini3FlashPreview,
 
@@ -60,6 +72,10 @@ internal class FallbackGoogleTranscriberModelSerializer
         FallbackGoogleTranscriberModel
     > _stringToEnum = new()
     {
+        { "gemini-transcribe-live-1", FallbackGoogleTranscriberModel.GeminiTranscribeLive1 },
+        { "gemini-3.8-flash", FallbackGoogleTranscriberModel.Gemini38Flash },
+        { "gemini-3.5-flash", FallbackGoogleTranscriberModel.Gemini35Flash },
+        { "gemini-3.1-flash-lite", FallbackGoogleTranscriberModel.Gemini31FlashLite },
         { "gemini-3-flash-preview", FallbackGoogleTranscriberModel.Gemini3FlashPreview },
         { "gemini-2.5-pro", FallbackGoogleTranscriberModel.Gemini25Pro },
         { "gemini-2.5-flash", FallbackGoogleTranscriberModel.Gemini25Flash },
@@ -88,6 +104,10 @@ internal class FallbackGoogleTranscriberModelSerializer
         string
     > _enumToString = new()
     {
+        { FallbackGoogleTranscriberModel.GeminiTranscribeLive1, "gemini-transcribe-live-1" },
+        { FallbackGoogleTranscriberModel.Gemini38Flash, "gemini-3.8-flash" },
+        { FallbackGoogleTranscriberModel.Gemini35Flash, "gemini-3.5-flash" },
+        { FallbackGoogleTranscriberModel.Gemini31FlashLite, "gemini-3.1-flash-lite" },
         { FallbackGoogleTranscriberModel.Gemini3FlashPreview, "gemini-3-flash-preview" },
         { FallbackGoogleTranscriberModel.Gemini25Pro, "gemini-2.5-pro" },
         { FallbackGoogleTranscriberModel.Gemini25Flash, "gemini-2.5-flash" },

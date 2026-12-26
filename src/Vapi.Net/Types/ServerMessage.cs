@@ -50,7 +50,10 @@ public record ServerMessage : IJsonOnDeserialized
         ServerMessageSessionUpdated,
         ServerMessageSessionDeleted,
         ServerMessageCallDeleted,
-        ServerMessageCallDeleteFailed
+        ServerMessageCallDeleteFailed,
+        ServerMessageCallArtifactUpload,
+        ServerMessageProviderFailed,
+        ServerMessageCampaignPredial
     > Message { get; set; }
 
     [JsonIgnore]
