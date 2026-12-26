@@ -4,6 +4,9 @@ using Vapi.Net.Core;
 
 namespace Vapi.Net;
 
+/// <summary>
+/// Configuration for sending assistant call traces to Langfuse, including prompt version linkage, trace naming, tags, and metadata.
+/// </summary>
 [Serializable]
 public record LangfuseObservabilityPlan : IJsonOnDeserialized
 {
@@ -11,6 +14,9 @@ public record LangfuseObservabilityPlan : IJsonOnDeserialized
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
+    /// <summary>
+    /// Routes assistant call observability data to Langfuse.
+    /// </summary>
     [JsonPropertyName("provider")]
     public required LangfuseObservabilityPlanProvider Provider { get; set; }
 
@@ -41,6 +47,16 @@ public record LangfuseObservabilityPlan : IJsonOnDeserialized
     /// </summary>
     [JsonPropertyName("traceName")]
     public string? TraceName { get; set; }
+
+    /// <summary>
+    /// The Langfuse environment to assign to the trace, such as "production" or "staging". Environments let you separate traces from different deployments and filter them in the Langfuse UI. https://langfuse.com/docs/observability/features/environments
+    ///
+    /// Must be at most 40 characters, contain only lowercase letters, numbers, hyphens and underscores, and must not start with "langfuse".
+    ///
+    /// Defaults to "default" if not provided.
+    /// </summary>
+    [JsonPropertyName("environment")]
+    public string? Environment { get; set; }
 
     /// <summary>
     /// This is an array of tags to be added to the Langfuse trace. Tags allow you to categorize and filter traces. https://langfuse.com/docs/tracing-features/tags

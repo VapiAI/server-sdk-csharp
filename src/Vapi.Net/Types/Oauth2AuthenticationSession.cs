@@ -4,6 +4,9 @@ using Vapi.Net.Core;
 
 namespace Vapi.Net;
 
+/// <summary>
+/// OAuth 2.0 session tokens and expiration used to authenticate integration requests.
+/// </summary>
 [Serializable]
 public record Oauth2AuthenticationSession : IJsonOnDeserialized
 {
@@ -12,7 +15,7 @@ public record Oauth2AuthenticationSession : IJsonOnDeserialized
         new Dictionary<string, JsonElement>();
 
     /// <summary>
-    /// This is the OAuth2 access token.
+    /// This is the OAuth2 access token. This is not returned in the API.
     /// </summary>
     [JsonPropertyName("accessToken")]
     public string? AccessToken { get; set; }
@@ -24,7 +27,7 @@ public record Oauth2AuthenticationSession : IJsonOnDeserialized
     public DateTime? ExpiresAt { get; set; }
 
     /// <summary>
-    /// This is the OAuth2 refresh token.
+    /// This is the OAuth2 refresh token. This is not returned in the API.
     /// </summary>
     [JsonPropertyName("refreshToken")]
     public string? RefreshToken { get; set; }

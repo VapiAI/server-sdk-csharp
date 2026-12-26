@@ -4,6 +4,9 @@ using Vapi.Net.Core;
 
 namespace Vapi.Net;
 
+/// <summary>
+/// Configuration for transcribing speech during assistant conversations with Google, including model, language, and fallback settings.
+/// </summary>
 [Serializable]
 public record GoogleTranscriber : IJsonOnDeserialized
 {
@@ -22,6 +25,13 @@ public record GoogleTranscriber : IJsonOnDeserialized
     /// </summary>
     [JsonPropertyName("language")]
     public GoogleTranscriberLanguage? Language { get; set; }
+
+    /// <summary>
+    /// Domain-specific terms and proper nouns to boost during transcription.
+    /// Supported by `gemini-transcribe-live-1` (up to 1,000 terms).
+    /// </summary>
+    [JsonPropertyName("customVocabulary")]
+    public IEnumerable<string>? CustomVocabulary { get; set; }
 
     /// <summary>
     /// This is the plan for transcriber provider fallbacks in the event that the primary transcriber provider fails.

@@ -4,6 +4,9 @@ using Vapi.Net.Core;
 
 namespace Vapi.Net;
 
+/// <summary>
+/// Configuration for transcribing speech during assistant conversations with ElevenLabs, including model, language, speech thresholds, and fallback settings.
+/// </summary>
 [Serializable]
 public record ElevenLabsTranscriber : IJsonOnDeserialized
 {
@@ -18,10 +21,33 @@ public record ElevenLabsTranscriber : IJsonOnDeserialized
     public ElevenLabsTranscriberModel? Model { get; set; }
 
     /// <summary>
-    /// This is the language that will be used for the transcription.
+    /// How ElevenLabs commits transcripts. Defaults to turn_prediction for scribe_v3_live and vad for other models.
+    /// turn_prediction lets ElevenLabs' turn model decide the end of a turn (scribe_v3_live only).
+    /// VAD parameters still apply as a silence fallback with turn_prediction.
+    /// An explicit startSpeakingPlan.smartEndpointingPlan or enabled legacy smartEndpointingEnabled takes precedence over native turn endpointing.
+    /// When native turn endpointing is active, startSpeakingPlan.customEndpointingRules and transcriptionEndpointingPlan delays are bypassed.
+    /// Member/squad overrides inherit the model; if the effective model is not scribe_v3_live, an inherited native strategy is normalized to vad.
+    /// </summary>
+    [JsonPropertyName("commitStrategy")]
+    public ElevenLabsTranscriberCommitStrategy? CommitStrategy { get; set; }
+
+    /// <summary>
+    /// Language for transcription. `multi` enables automatic code-switching on scribe_v3_live.
     /// </summary>
     [JsonPropertyName("language")]
     public ElevenLabsTranscriberLanguage? Language { get; set; }
+
+    /// <summary>
+    /// Language detection hints for scribe_v3_live. Duplicates are removed; [] explicitly clears inherited hints.
+    /// </summary>
+    [JsonPropertyName("languages")]
+    public IEnumerable<ElevenLabsTranscriberLanguagesItem>? Languages { get; set; }
+
+    /// <summary>
+    /// Words or phrases to bias the transcription towards, such as product names. Supported on scribe_v2 (up to 100 terms of 50 characters each) and scribe_v2_realtime or scribe_v3_live (up to 50 terms of 20 characters each). Each term has at most 5 words and none of `&lt; &gt; { } [ ] \`. Adds ElevenLabs' keyterm prompting rate to the transcriber cost.
+    /// </summary>
+    [JsonPropertyName("keyterms")]
+    public IEnumerable<string>? Keyterms { get; set; }
 
     /// <summary>
     /// This is the number of seconds of silence before VAD commits (0.3-3.0).
