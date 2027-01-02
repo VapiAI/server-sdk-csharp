@@ -11,6 +11,18 @@ public enum FallbackAssemblyAiTranscriberSpeechModel
 
     [EnumMember(Value = "universal-streaming-multilingual")]
     UniversalStreamingMultilingual,
+
+    [EnumMember(Value = "universal-3-5-pro")]
+    Universal35Pro,
+
+    [EnumMember(Value = "universal-3-6-pro")]
+    Universal36Pro,
+
+    [EnumMember(Value = "assemblyai-stt-3-7-realtime-agent")]
+    AssemblyaiStt37RealtimeAgent,
+
+    [EnumMember(Value = "assemblyai-stt-3-7-realtime")]
+    AssemblyaiStt37Realtime,
 }
 
 internal class FallbackAssemblyAiTranscriberSpeechModelSerializer
@@ -29,6 +41,16 @@ internal class FallbackAssemblyAiTranscriberSpeechModelSerializer
             "universal-streaming-multilingual",
             FallbackAssemblyAiTranscriberSpeechModel.UniversalStreamingMultilingual
         },
+        { "universal-3-5-pro", FallbackAssemblyAiTranscriberSpeechModel.Universal35Pro },
+        { "universal-3-6-pro", FallbackAssemblyAiTranscriberSpeechModel.Universal36Pro },
+        {
+            "assemblyai-stt-3-7-realtime-agent",
+            FallbackAssemblyAiTranscriberSpeechModel.AssemblyaiStt37RealtimeAgent
+        },
+        {
+            "assemblyai-stt-3-7-realtime",
+            FallbackAssemblyAiTranscriberSpeechModel.AssemblyaiStt37Realtime
+        },
     };
 
     private static readonly global::System.Collections.Generic.Dictionary<
@@ -43,6 +65,16 @@ internal class FallbackAssemblyAiTranscriberSpeechModelSerializer
         {
             FallbackAssemblyAiTranscriberSpeechModel.UniversalStreamingMultilingual,
             "universal-streaming-multilingual"
+        },
+        { FallbackAssemblyAiTranscriberSpeechModel.Universal35Pro, "universal-3-5-pro" },
+        { FallbackAssemblyAiTranscriberSpeechModel.Universal36Pro, "universal-3-6-pro" },
+        {
+            FallbackAssemblyAiTranscriberSpeechModel.AssemblyaiStt37RealtimeAgent,
+            "assemblyai-stt-3-7-realtime-agent"
+        },
+        {
+            FallbackAssemblyAiTranscriberSpeechModel.AssemblyaiStt37Realtime,
+            "assemblyai-stt-3-7-realtime"
         },
     };
 

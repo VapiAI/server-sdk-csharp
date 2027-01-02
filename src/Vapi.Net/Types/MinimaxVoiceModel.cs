@@ -14,6 +14,18 @@ public enum MinimaxVoiceModel
 
     [EnumMember(Value = "speech-2.5-turbo-preview")]
     Speech25TurboPreview,
+
+    [EnumMember(Value = "speech-2.6-hd")]
+    Speech26Hd,
+
+    [EnumMember(Value = "speech-2.6-turbo")]
+    Speech26Turbo,
+
+    [EnumMember(Value = "speech-2.8-hd")]
+    Speech28Hd,
+
+    [EnumMember(Value = "speech-2.8-turbo")]
+    Speech28Turbo,
 }
 
 internal class MinimaxVoiceModelSerializer
@@ -27,6 +39,10 @@ internal class MinimaxVoiceModelSerializer
         { "speech-02-hd", MinimaxVoiceModel.Speech02Hd },
         { "speech-02-turbo", MinimaxVoiceModel.Speech02Turbo },
         { "speech-2.5-turbo-preview", MinimaxVoiceModel.Speech25TurboPreview },
+        { "speech-2.6-hd", MinimaxVoiceModel.Speech26Hd },
+        { "speech-2.6-turbo", MinimaxVoiceModel.Speech26Turbo },
+        { "speech-2.8-hd", MinimaxVoiceModel.Speech28Hd },
+        { "speech-2.8-turbo", MinimaxVoiceModel.Speech28Turbo },
     };
 
     private static readonly global::System.Collections.Generic.Dictionary<
@@ -37,6 +53,10 @@ internal class MinimaxVoiceModelSerializer
         { MinimaxVoiceModel.Speech02Hd, "speech-02-hd" },
         { MinimaxVoiceModel.Speech02Turbo, "speech-02-turbo" },
         { MinimaxVoiceModel.Speech25TurboPreview, "speech-2.5-turbo-preview" },
+        { MinimaxVoiceModel.Speech26Hd, "speech-2.6-hd" },
+        { MinimaxVoiceModel.Speech26Turbo, "speech-2.6-turbo" },
+        { MinimaxVoiceModel.Speech28Hd, "speech-2.8-hd" },
+        { MinimaxVoiceModel.Speech28Turbo, "speech-2.8-turbo" },
     };
 
     public override MinimaxVoiceModel Read(

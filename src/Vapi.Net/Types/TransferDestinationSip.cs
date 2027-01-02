@@ -5,6 +5,9 @@ using Vapi.Net.Core;
 
 namespace Vapi.Net;
 
+/// <summary>
+/// Transfers a call to a SIP URI, with optional caller ID, headers, message, and transfer plan.
+/// </summary>
 [Serializable]
 public record TransferDestinationSip : IJsonOnDeserialized
 {
@@ -19,7 +22,7 @@ public record TransferDestinationSip : IJsonOnDeserialized
     /// - If this is not provided and transfer tool messages is not provided, default is "Transferring the call now".
     /// - If set to "", nothing is spoken. This is useful when you want to silently transfer. This is especially useful when transferring between assistants in a squad. In this scenario, you likely also want to set `assistant.firstMessageMode=assistant-speaks-first-with-model-generated-message` for the destination assistant.
     ///
-    /// This accepts a string or a ToolMessageStart class. Latter is useful if you want to specify multiple messages for different languages through the `contents` field.
+    /// This accepts a string or a CustomMessage class. Latter is useful if you want to specify multiple messages for different languages through the `contents` field.
     /// </summary>
     [JsonPropertyName("message")]
     public OneOf<string, CustomMessage>? Message { get; set; }
@@ -57,6 +60,21 @@ public record TransferDestinationSip : IJsonOnDeserialized
     /// </summary>
     [JsonPropertyName("sipHeaders")]
     public object? SipHeaders { get; set; }
+
+    /// <summary>
+    /// This is the name of the transfer destination. This is just for your own reference.
+    ///
+    /// Usage:
+    /// - Optional. Stored with the destination wherever it is supplied. For `number`
+    ///   and `sip` destinations it is also persisted on the transfer record in the
+    ///   call artifact after a transfer and displayed in the dashboard call log (on
+    ///   the transfer divider in the transcript view) alongside the destination.
+    ///   When omitted, everything behaves exactly as before.
+    /// - Display-only. Unlike `description`, it is never included in prompts or tool
+    ///   descriptions and has no effect on model behavior or destination choice.
+    /// </summary>
+    [JsonPropertyName("name")]
+    public string? Name { get; set; }
 
     /// <summary>
     /// This is the description of the destination, used by the AI to choose when and how to transfer the call.

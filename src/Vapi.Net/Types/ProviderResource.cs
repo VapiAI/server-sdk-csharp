@@ -1,9 +1,13 @@
 using global::System.Text.Json;
 using global::System.Text.Json.Serialization;
+using OneOf;
 using Vapi.Net.Core;
 
 namespace Vapi.Net;
 
+/// <summary>
+/// A provider-managed pronunciation-dictionary resource mirrored in Vapi, including its provider identifiers, resource data, and lifecycle information.
+/// </summary>
 [Serializable]
 public record ProviderResource : IJsonOnDeserialized
 {
@@ -57,7 +61,10 @@ public record ProviderResource : IJsonOnDeserialized
     /// This is the full resource data from the provider's API.
     /// </summary>
     [JsonPropertyName("resource")]
-    public object Resource { get; set; } = new Dictionary<string, object?>();
+    public required OneOf<
+        CartesiaPronunciationDictionary,
+        ElevenLabsPronunciationDictionary
+    > Resource { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

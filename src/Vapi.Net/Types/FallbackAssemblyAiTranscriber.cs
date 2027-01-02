@@ -4,6 +4,9 @@ using Vapi.Net.Core;
 
 namespace Vapi.Net;
 
+/// <summary>
+/// Fallback configuration for transcribing speech with AssemblyAI, including language, streaming model, endpointing, and vocabulary.
+/// </summary>
 [Serializable]
 public record FallbackAssemblyAiTranscriber : IJsonOnDeserialized
 {
@@ -17,10 +20,20 @@ public record FallbackAssemblyAiTranscriber : IJsonOnDeserialized
     [JsonPropertyName("language")]
     public FallbackAssemblyAiTranscriberLanguage? Language { get; set; }
 
+    [JsonPropertyName("realtimeUrl")]
+    public string? RealtimeUrl { get; set; }
+
+    [JsonPropertyName("wordBoost")]
+    public IEnumerable<string>? WordBoost { get; set; }
+
+    [JsonPropertyName("endUtteranceSilenceThreshold")]
+    public double? EndUtteranceSilenceThreshold { get; set; }
+
     /// <summary>
     /// Transcripts below this confidence threshold will be discarded.
     ///
-    /// @default 0.4
+    /// Defaults to 0.4 for legacy streaming models. Universal Pro models do not
+    /// filter by confidence unless this field is explicitly set.
     /// </summary>
     [JsonPropertyName("confidenceThreshold")]
     public double? ConfidenceThreshold { get; set; }
@@ -74,38 +87,58 @@ public record FallbackAssemblyAiTranscriber : IJsonOnDeserialized
     public bool? VadAssistedEndpointingEnabled { get; set; }
 
     /// <summary>
+    /// This is the transcription mode used by the Universal Pro and AssemblyAI STT 3.7 speech models.
+    ///
+    /// @default 'balanced'
+    /// </summary>
+    [JsonPropertyName("mode")]
+    public FallbackAssemblyAiTranscriberMode? Mode { get; set; }
+
+    /// <summary>
+    /// This is a prompt that provides additional context to the transcription model. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.
+    /// </summary>
+    [JsonPropertyName("prompt")]
+    public string? Prompt { get; set; }
+
+    /// <summary>
+    /// This is context about the voice agent that guides the transcription model. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.
+    /// </summary>
+    [JsonPropertyName("agentContext")]
+    public string? AgentContext { get; set; }
+
+    /// <summary>
+    /// When true, the text the assistant just spoke is sent to AssemblyAI as `agent_context` after every assistant turn, replacing the previous value, so the user's reply is transcribed in the context of the question it answers.
+    /// `agentContext` still seeds the first turn. Text longer than 1750 characters keeps its last 1750 characters. Turns the user interrupted are not sent when the interruption is detected by voice activity (the default, `stopSpeakingPlan.numWords: 0`).
+    /// Only applies to the Universal Pro and AssemblyAI STT 3.7 models.
+    ///
+    /// @default false
+    /// </summary>
+    [JsonPropertyName("agentContextAutoUpdateEnabled")]
+    public bool? AgentContextAutoUpdateEnabled { get; set; }
+
+    /// <summary>
+    /// These are language codes used to steer automatic language detection. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.
+    /// `ur`, `ru`, `ko`, `ca`, `gl`, `ro`, `et`, `fa`, `yue`, `af`, `mr`, `zu`, `xh` and `nn` were added with `universal-3-6-pro`.
+    /// </summary>
+    [JsonPropertyName("languageCodes")]
+    public IEnumerable<FallbackAssemblyAiTranscriberLanguageCodesItem>? LanguageCodes { get; set; }
+
+    /// <summary>
     /// This is the speech model used for the streaming session.
-    /// Note: Keyterms prompting is not supported with multilingual streaming.
+    /// Keyterms prompting is supported on universal-streaming-english, the Universal Pro models, and both AssemblyAI STT 3.7 models.
+    /// assemblyai-stt-3-7-realtime-agent is optimized for voice agents; assemblyai-stt-3-7-realtime is optimized for general real-time transcription.
     /// @default 'universal-streaming-english'
     /// </summary>
     [JsonPropertyName("speechModel")]
     public FallbackAssemblyAiTranscriberSpeechModel? SpeechModel { get; set; }
 
     /// <summary>
-    /// The WebSocket URL that the transcriber connects to.
-    /// </summary>
-    [JsonPropertyName("realtimeUrl")]
-    public string? RealtimeUrl { get; set; }
-
-    /// <summary>
-    /// Add up to 2500 characters of custom vocabulary.
-    /// </summary>
-    [JsonPropertyName("wordBoost")]
-    public IEnumerable<string>? WordBoost { get; set; }
-
-    /// <summary>
     /// Keyterms prompting improves recognition accuracy for specific words and phrases.
     /// Can include up to 100 keyterms, each up to 50 characters.
-    /// Costs an additional $0.04/hour when enabled.
+    /// Costs an additional $0.04/hour on universal-streaming-english and is included at no extra cost on the Universal Pro and AssemblyAI STT 3.7 models.
     /// </summary>
     [JsonPropertyName("keytermsPrompt")]
     public IEnumerable<string>? KeytermsPrompt { get; set; }
-
-    /// <summary>
-    /// The duration of the end utterance silence threshold in milliseconds.
-    /// </summary>
-    [JsonPropertyName("endUtteranceSilenceThreshold")]
-    public double? EndUtteranceSilenceThreshold { get; set; }
 
     /// <summary>
     /// Disable partial transcripts.
