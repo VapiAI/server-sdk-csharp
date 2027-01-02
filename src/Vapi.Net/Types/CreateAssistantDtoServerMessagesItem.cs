@@ -36,6 +36,9 @@ public enum CreateAssistantDtoServerMessagesItem
     [EnumMember(Value = "phone-call-control")]
     PhoneCallControl,
 
+    [EnumMember(Value = "provider.failed")]
+    ProviderFailed,
+
     [EnumMember(Value = "speech-update")]
     SpeechUpdate,
 
@@ -50,6 +53,9 @@ public enum CreateAssistantDtoServerMessagesItem
 
     [EnumMember(Value = "tool-calls")]
     ToolCalls,
+
+    [EnumMember(Value = "tool.completed")]
+    ToolCompleted,
 
     [EnumMember(Value = "transfer-destination-request")]
     TransferDestinationRequest,
@@ -86,6 +92,9 @@ public enum CreateAssistantDtoServerMessagesItem
 
     [EnumMember(Value = "call.delete.failed")]
     CallDeleteFailed,
+
+    [EnumMember(Value = "call.artifact.upload")]
+    CallArtifactUpload,
 }
 
 internal class CreateAssistantDtoServerMessagesItemSerializer
@@ -106,6 +115,7 @@ internal class CreateAssistantDtoServerMessagesItemSerializer
         { "language-change-detected", CreateAssistantDtoServerMessagesItem.LanguageChangeDetected },
         { "model-output", CreateAssistantDtoServerMessagesItem.ModelOutput },
         { "phone-call-control", CreateAssistantDtoServerMessagesItem.PhoneCallControl },
+        { "provider.failed", CreateAssistantDtoServerMessagesItem.ProviderFailed },
         { "speech-update", CreateAssistantDtoServerMessagesItem.SpeechUpdate },
         { "status-update", CreateAssistantDtoServerMessagesItem.StatusUpdate },
         { "transcript", CreateAssistantDtoServerMessagesItem.Transcript },
@@ -114,6 +124,7 @@ internal class CreateAssistantDtoServerMessagesItemSerializer
             CreateAssistantDtoServerMessagesItem.TranscriptTranscriptTypeFinal
         },
         { "tool-calls", CreateAssistantDtoServerMessagesItem.ToolCalls },
+        { "tool.completed", CreateAssistantDtoServerMessagesItem.ToolCompleted },
         {
             "transfer-destination-request",
             CreateAssistantDtoServerMessagesItem.TransferDestinationRequest
@@ -132,6 +143,7 @@ internal class CreateAssistantDtoServerMessagesItemSerializer
         { "session.deleted", CreateAssistantDtoServerMessagesItem.SessionDeleted },
         { "call.deleted", CreateAssistantDtoServerMessagesItem.CallDeleted },
         { "call.delete.failed", CreateAssistantDtoServerMessagesItem.CallDeleteFailed },
+        { "call.artifact.upload", CreateAssistantDtoServerMessagesItem.CallArtifactUpload },
     };
 
     private static readonly global::System.Collections.Generic.Dictionary<
@@ -149,6 +161,7 @@ internal class CreateAssistantDtoServerMessagesItemSerializer
         { CreateAssistantDtoServerMessagesItem.LanguageChangeDetected, "language-change-detected" },
         { CreateAssistantDtoServerMessagesItem.ModelOutput, "model-output" },
         { CreateAssistantDtoServerMessagesItem.PhoneCallControl, "phone-call-control" },
+        { CreateAssistantDtoServerMessagesItem.ProviderFailed, "provider.failed" },
         { CreateAssistantDtoServerMessagesItem.SpeechUpdate, "speech-update" },
         { CreateAssistantDtoServerMessagesItem.StatusUpdate, "status-update" },
         { CreateAssistantDtoServerMessagesItem.Transcript, "transcript" },
@@ -157,6 +170,7 @@ internal class CreateAssistantDtoServerMessagesItemSerializer
             "transcript[transcriptType=\"final\"]"
         },
         { CreateAssistantDtoServerMessagesItem.ToolCalls, "tool-calls" },
+        { CreateAssistantDtoServerMessagesItem.ToolCompleted, "tool.completed" },
         {
             CreateAssistantDtoServerMessagesItem.TransferDestinationRequest,
             "transfer-destination-request"
@@ -175,6 +189,7 @@ internal class CreateAssistantDtoServerMessagesItemSerializer
         { CreateAssistantDtoServerMessagesItem.SessionDeleted, "session.deleted" },
         { CreateAssistantDtoServerMessagesItem.CallDeleted, "call.deleted" },
         { CreateAssistantDtoServerMessagesItem.CallDeleteFailed, "call.delete.failed" },
+        { CreateAssistantDtoServerMessagesItem.CallArtifactUpload, "call.artifact.upload" },
     };
 
     public override CreateAssistantDtoServerMessagesItem Read(

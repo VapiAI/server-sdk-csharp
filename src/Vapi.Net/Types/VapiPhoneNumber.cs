@@ -4,6 +4,9 @@ using Vapi.Net.Core;
 
 namespace Vapi.Net;
 
+/// <summary>
+/// A Vapi-managed phone number or SIP URI, including its authentication, routing, hooks, server settings, and lifecycle metadata.
+/// </summary>
 [Serializable]
 public record VapiPhoneNumber : IJsonOnDeserialized
 {
@@ -27,6 +30,12 @@ public record VapiPhoneNumber : IJsonOnDeserialized
     /// </summary>
     [JsonPropertyName("hooks")]
     public IEnumerable<object>? Hooks { get; set; }
+
+    /// <summary>
+    /// A three-digit US area code, or "any" to provision an available local number in the 50 states or D.C. if any-area provisioning is enabled for your organization.
+    /// </summary>
+    [JsonPropertyName("numberDesiredAreaCode")]
+    public string? NumberDesiredAreaCode { get; set; }
 
     /// <summary>
     /// This is the unique identifier for the phone number.
@@ -105,12 +114,6 @@ public record VapiPhoneNumber : IJsonOnDeserialized
     /// </summary>
     [JsonPropertyName("server")]
     public Server? Server { get; set; }
-
-    /// <summary>
-    /// This is the area code of the phone number to purchase.
-    /// </summary>
-    [JsonPropertyName("numberDesiredAreaCode")]
-    public string? NumberDesiredAreaCode { get; set; }
 
     /// <summary>
     /// This is the SIP URI of the phone number. You can SIP INVITE this. The assistant attached to this number will answer.

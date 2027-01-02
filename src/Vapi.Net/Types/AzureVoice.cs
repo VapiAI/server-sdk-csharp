@@ -1,10 +1,12 @@
 using global::System.Text.Json;
 using global::System.Text.Json.Serialization;
-using OneOf;
 using Vapi.Net.Core;
 
 namespace Vapi.Net;
 
+/// <summary>
+/// Configuration for synthesizing assistant speech with Azure, including voice selection, speed, chunking, caching, and fallback settings.
+/// </summary>
 [Serializable]
 public record AzureVoice : IJsonOnDeserialized
 {
@@ -18,11 +20,8 @@ public record AzureVoice : IJsonOnDeserialized
     [JsonPropertyName("cachingEnabled")]
     public bool? CachingEnabled { get; set; }
 
-    /// <summary>
-    /// This is the provider-specific ID that will be used.
-    /// </summary>
     [JsonPropertyName("voiceId")]
-    public required OneOf<AzureVoiceIdEnum, string> VoiceId { get; set; }
+    public required object VoiceId { get; set; }
 
     /// <summary>
     /// This is the plan for chunking the model output before it is sent to the voice provider.

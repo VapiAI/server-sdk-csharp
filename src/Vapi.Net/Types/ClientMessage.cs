@@ -24,9 +24,11 @@ public record ClientMessage : IJsonOnDeserialized
         ClientMessageMetadata,
         ClientMessageModelOutput,
         ClientMessageSpeechUpdate,
+        ClientMessageStatusUpdate,
         ClientMessageTranscript,
         ClientMessageToolCalls,
         ClientMessageToolCallsResult,
+        ClientMessageToolCompleted,
         ClientMessageTransferUpdate,
         ClientMessageUserInterrupted,
         ClientMessageLanguageChangeDetected,
@@ -38,7 +40,8 @@ public record ClientMessage : IJsonOnDeserialized
         ClientMessageSessionUpdated,
         ClientMessageSessionDeleted,
         ClientMessageCallDeleted,
-        ClientMessageCallDeleteFailed
+        ClientMessageCallDeleteFailed,
+        ClientMessageGuardrailEvent
     > Message { get; set; }
 
     [JsonIgnore]

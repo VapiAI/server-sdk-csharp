@@ -1,10 +1,12 @@
 using global::System.Text.Json;
 using global::System.Text.Json.Serialization;
-using OneOf;
 using Vapi.Net.Core;
 
 namespace Vapi.Net;
 
+/// <summary>
+/// Fallback configuration for synthesizing assistant speech with PlayHT, including voice and model selection, language, emotion and style guidance, chunking, and caching.
+/// </summary>
 [Serializable]
 public record FallbackPlayHtVoice : IJsonOnDeserialized
 {
@@ -18,11 +20,8 @@ public record FallbackPlayHtVoice : IJsonOnDeserialized
     [JsonPropertyName("cachingEnabled")]
     public bool? CachingEnabled { get; set; }
 
-    /// <summary>
-    /// This is the provider-specific ID that will be used.
-    /// </summary>
     [JsonPropertyName("voiceId")]
-    public required OneOf<FallbackPlayHtVoiceIdEnum, string> VoiceId { get; set; }
+    public required object VoiceId { get; set; }
 
     /// <summary>
     /// This is the speed multiplier that will be used.

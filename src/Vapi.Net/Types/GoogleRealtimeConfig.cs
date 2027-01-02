@@ -4,12 +4,22 @@ using Vapi.Net.Core;
 
 namespace Vapi.Net;
 
+/// <summary>
+/// Realtime Gemini generation and speech-output settings, including sampling, repetition penalties, and voice configuration.
+/// </summary>
 [Serializable]
 public record GoogleRealtimeConfig : IJsonOnDeserialized
 {
     [JsonExtensionData]
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
+
+    /// <summary>
+    /// This is the speech configuration object that defines the voice settings to be used for the model's speech output.
+    /// Only applicable with the Gemini Flash 2.0 Multimodal Live API.
+    /// </summary>
+    [JsonPropertyName("speechConfig")]
+    public GeminiMultimodalLiveSpeechConfig? SpeechConfig { get; set; }
 
     /// <summary>
     /// This is the nucleus sampling parameter that controls the cumulative probability of tokens considered during text generation.
@@ -38,13 +48,6 @@ public record GoogleRealtimeConfig : IJsonOnDeserialized
     /// </summary>
     [JsonPropertyName("frequencyPenalty")]
     public double? FrequencyPenalty { get; set; }
-
-    /// <summary>
-    /// This is the speech configuration object that defines the voice settings to be used for the model's speech output.
-    /// Only applicable with the Gemini Flash 2.0 Multimodal Live API.
-    /// </summary>
-    [JsonPropertyName("speechConfig")]
-    public GeminiMultimodalLiveSpeechConfig? SpeechConfig { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

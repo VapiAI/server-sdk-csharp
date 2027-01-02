@@ -1,0 +1,16 @@
+# DO NOT EDIT MANUALLY - Managed by Fern Replay
+version: "1.0"
+generations:
+  - commit_sha: 6ee2f1cc74dd9f71a5250dc543072a20fe241e05
+    tree_hash: b3aa526a34c3de7f3c7c338cd2e7525f57496081
+    timestamp: 2027-01-02T03:16:47.270Z
+    cli_version: unknown
+    generator_versions: {}
+  - commit_sha: e96ed0de35fe71cfe88ba75499ca81c769322523
+    tree_hash: 5df48967d6e5cea0795935e15ca0f15813fe05e2
+    timestamp: 2027-01-02T03:16:47.891Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-csharp-sdk: 2.58.0
+current_generation: e96ed0de35fe71cfe88ba75499ca81c769322523
+patches: []

@@ -6,17 +6,17 @@ namespace Vapi.Net;
 [JsonConverter(typeof(GeminiMultimodalLivePrebuiltVoiceConfigVoiceNameSerializer))]
 public enum GeminiMultimodalLivePrebuiltVoiceConfigVoiceName
 {
-    [EnumMember(Value = "Puck")]
-    Puck,
-
     [EnumMember(Value = "Charon")]
     Charon,
 
-    [EnumMember(Value = "Kore")]
-    Kore,
-
     [EnumMember(Value = "Fenrir")]
     Fenrir,
+
+    [EnumMember(Value = "Puck")]
+    Puck,
+
+    [EnumMember(Value = "Kore")]
+    Kore,
 
     [EnumMember(Value = "Aoede")]
     Aoede,
@@ -30,10 +30,10 @@ internal class GeminiMultimodalLivePrebuiltVoiceConfigVoiceNameSerializer
         GeminiMultimodalLivePrebuiltVoiceConfigVoiceName
     > _stringToEnum = new()
     {
-        { "Puck", GeminiMultimodalLivePrebuiltVoiceConfigVoiceName.Puck },
         { "Charon", GeminiMultimodalLivePrebuiltVoiceConfigVoiceName.Charon },
-        { "Kore", GeminiMultimodalLivePrebuiltVoiceConfigVoiceName.Kore },
         { "Fenrir", GeminiMultimodalLivePrebuiltVoiceConfigVoiceName.Fenrir },
+        { "Puck", GeminiMultimodalLivePrebuiltVoiceConfigVoiceName.Puck },
+        { "Kore", GeminiMultimodalLivePrebuiltVoiceConfigVoiceName.Kore },
         { "Aoede", GeminiMultimodalLivePrebuiltVoiceConfigVoiceName.Aoede },
     };
 
@@ -42,10 +42,10 @@ internal class GeminiMultimodalLivePrebuiltVoiceConfigVoiceNameSerializer
         string
     > _enumToString = new()
     {
-        { GeminiMultimodalLivePrebuiltVoiceConfigVoiceName.Puck, "Puck" },
         { GeminiMultimodalLivePrebuiltVoiceConfigVoiceName.Charon, "Charon" },
-        { GeminiMultimodalLivePrebuiltVoiceConfigVoiceName.Kore, "Kore" },
         { GeminiMultimodalLivePrebuiltVoiceConfigVoiceName.Fenrir, "Fenrir" },
+        { GeminiMultimodalLivePrebuiltVoiceConfigVoiceName.Puck, "Puck" },
+        { GeminiMultimodalLivePrebuiltVoiceConfigVoiceName.Kore, "Kore" },
         { GeminiMultimodalLivePrebuiltVoiceConfigVoiceName.Aoede, "Aoede" },
     };
 

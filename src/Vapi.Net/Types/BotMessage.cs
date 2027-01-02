@@ -4,12 +4,27 @@ using Vapi.Net.Core;
 
 namespace Vapi.Net;
 
+/// <summary>
+/// An assistant-authored entry in the call message history, including content, timing, source, and duration.
+/// </summary>
 [Serializable]
 public record BotMessage : IJsonOnDeserialized
 {
     [JsonExtensionData]
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
+
+    /// <summary>
+    /// Largest individual gap in merged playback. Null means timing was incomplete.
+    /// </summary>
+    [JsonPropertyName("botPause")]
+    public BotSpeechPause? BotPause { get; set; }
+
+    /// <summary>
+    /// Elapsed FullDuplex span in milliseconds, including pauses. May differ from speech duration.
+    /// </summary>
+    [JsonPropertyName("durationMs")]
+    public double? DurationMs { get; set; }
 
     /// <summary>
     /// The role of the bot in the conversation.
@@ -22,6 +37,12 @@ public record BotMessage : IJsonOnDeserialized
     /// </summary>
     [JsonPropertyName("message")]
     public required string Message { get; set; }
+
+    /// <summary>
+    /// The assistant was interrupted. Some of this text may not have been played.
+    /// </summary>
+    [JsonPropertyName("interrupted")]
+    public bool? Interrupted { get; set; }
 
     /// <summary>
     /// The timestamp when the message was sent.
@@ -52,6 +73,21 @@ public record BotMessage : IJsonOnDeserialized
     /// </summary>
     [JsonPropertyName("duration")]
     public double? Duration { get; set; }
+
+    /// <summary>
+    /// The name of the assistant that produced this message. In a squad or
+    /// handoff call this is the specific sub-agent active when the message was
+    /// spoken, letting the transcript label each message by speaker.
+    /// </summary>
+    [JsonPropertyName("assistantName")]
+    public string? AssistantName { get; set; }
+
+    /// <summary>
+    /// The ID of the assistant that produced this message. Stable reference for
+    /// the assistant named in `assistantName`.
+    /// </summary>
+    [JsonPropertyName("assistantId")]
+    public string? AssistantId { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

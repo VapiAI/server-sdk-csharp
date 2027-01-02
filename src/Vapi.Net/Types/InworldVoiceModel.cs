@@ -8,6 +8,18 @@ public enum InworldVoiceModel
 {
     [EnumMember(Value = "inworld-tts-1")]
     InworldTts1,
+
+    [EnumMember(Value = "inworld-tts-1.5-max")]
+    InworldTts15Max,
+
+    [EnumMember(Value = "inworld-tts-1.5-mini")]
+    InworldTts15Mini,
+
+    [EnumMember(Value = "inworld-tts-2")]
+    InworldTts2,
+
+    [EnumMember(Value = "inworld-tts-2-flash")]
+    InworldTts2Flash,
 }
 
 internal class InworldVoiceModelSerializer
@@ -16,12 +28,26 @@ internal class InworldVoiceModelSerializer
     private static readonly global::System.Collections.Generic.Dictionary<
         string,
         InworldVoiceModel
-    > _stringToEnum = new() { { "inworld-tts-1", InworldVoiceModel.InworldTts1 } };
+    > _stringToEnum = new()
+    {
+        { "inworld-tts-1", InworldVoiceModel.InworldTts1 },
+        { "inworld-tts-1.5-max", InworldVoiceModel.InworldTts15Max },
+        { "inworld-tts-1.5-mini", InworldVoiceModel.InworldTts15Mini },
+        { "inworld-tts-2", InworldVoiceModel.InworldTts2 },
+        { "inworld-tts-2-flash", InworldVoiceModel.InworldTts2Flash },
+    };
 
     private static readonly global::System.Collections.Generic.Dictionary<
         InworldVoiceModel,
         string
-    > _enumToString = new() { { InworldVoiceModel.InworldTts1, "inworld-tts-1" } };
+    > _enumToString = new()
+    {
+        { InworldVoiceModel.InworldTts1, "inworld-tts-1" },
+        { InworldVoiceModel.InworldTts15Max, "inworld-tts-1.5-max" },
+        { InworldVoiceModel.InworldTts15Mini, "inworld-tts-1.5-mini" },
+        { InworldVoiceModel.InworldTts2, "inworld-tts-2" },
+        { InworldVoiceModel.InworldTts2Flash, "inworld-tts-2-flash" },
+    };
 
     public override InworldVoiceModel Read(
         ref global::System.Text.Json.Utf8JsonReader reader,

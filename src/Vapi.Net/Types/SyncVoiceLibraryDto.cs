@@ -11,11 +11,8 @@ public record SyncVoiceLibraryDto : IJsonOnDeserialized
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
-    /// <summary>
-    /// List of providers you want to sync.
-    /// </summary>
     [JsonPropertyName("providers")]
-    public IEnumerable<SyncVoiceLibraryDtoProvidersItem>? Providers { get; set; }
+    public object? Providers { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

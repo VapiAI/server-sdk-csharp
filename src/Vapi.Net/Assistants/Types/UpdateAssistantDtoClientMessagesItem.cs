@@ -62,6 +62,9 @@ public enum UpdateAssistantDtoClientMessagesItem
 
     [EnumMember(Value = "assistant.started")]
     AssistantStarted,
+
+    [EnumMember(Value = "guardrail-event")]
+    GuardrailEvent,
 }
 
 internal class UpdateAssistantDtoClientMessagesItemSerializer
@@ -91,6 +94,7 @@ internal class UpdateAssistantDtoClientMessagesItemSerializer
         { "voice-input", UpdateAssistantDtoClientMessagesItem.VoiceInput },
         { "workflow.node.started", UpdateAssistantDtoClientMessagesItem.WorkflowNodeStarted },
         { "assistant.started", UpdateAssistantDtoClientMessagesItem.AssistantStarted },
+        { "guardrail-event", UpdateAssistantDtoClientMessagesItem.GuardrailEvent },
     };
 
     private static readonly global::System.Collections.Generic.Dictionary<
@@ -117,6 +121,7 @@ internal class UpdateAssistantDtoClientMessagesItemSerializer
         { UpdateAssistantDtoClientMessagesItem.VoiceInput, "voice-input" },
         { UpdateAssistantDtoClientMessagesItem.WorkflowNodeStarted, "workflow.node.started" },
         { UpdateAssistantDtoClientMessagesItem.AssistantStarted, "assistant.started" },
+        { UpdateAssistantDtoClientMessagesItem.GuardrailEvent, "guardrail-event" },
     };
 
     public override UpdateAssistantDtoClientMessagesItem Read(

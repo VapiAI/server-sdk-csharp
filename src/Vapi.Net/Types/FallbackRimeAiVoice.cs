@@ -1,10 +1,12 @@
 using global::System.Text.Json;
 using global::System.Text.Json.Serialization;
-using OneOf;
 using Vapi.Net.Core;
 
 namespace Vapi.Net;
 
+/// <summary>
+/// Fallback configuration for synthesizing assistant speech with Rime AI, including voice and model selection, language, speed, pauses, phonemization, latency, chunking, and caching.
+/// </summary>
 [Serializable]
 public record FallbackRimeAiVoice : IJsonOnDeserialized
 {
@@ -18,11 +20,8 @@ public record FallbackRimeAiVoice : IJsonOnDeserialized
     [JsonPropertyName("cachingEnabled")]
     public bool? CachingEnabled { get; set; }
 
-    /// <summary>
-    /// This is the provider-specific ID that will be used.
-    /// </summary>
     [JsonPropertyName("voiceId")]
-    public required OneOf<FallbackRimeAiVoiceIdEnum, string> VoiceId { get; set; }
+    public required object VoiceId { get; set; }
 
     /// <summary>
     /// This is the model that will be used. Defaults to 'arcana' when not specified.
